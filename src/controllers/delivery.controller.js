@@ -20,6 +20,16 @@ const getDelivery = async (req, res, next) => {
     }
 };
 
+const getDeliveryTracking = async (req, res, next) => {
+    try {
+        const { did } = req.params;
+        const tracking = await deliveryService.getDeliveryTracking(did);
+        successResponse(res, { message: 'Seguimiento de la entrega', payload: tracking });
+    } catch (error) {
+        next(error);
+    }
+};
+
 const createDelivery = async (req, res, next) => {
     try {
         const delivery = await deliveryService.createDelivery(req.body);
@@ -50,4 +60,4 @@ const deleteDelivery = async (req, res, next) => {
     }
 };
 
-export default { getDeliveries, getDelivery, createDelivery, updateDeliveryStatus, deleteDelivery };
+export default { getDeliveries, getDelivery, getDeliveryTracking, createDelivery, updateDeliveryStatus, deleteDelivery };

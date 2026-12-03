@@ -24,5 +24,5 @@ export const errorResponse = (res, error) => {
   const message = error.message || ERROR_DICTIONARY[ERROR_CODES.INTERNAL_SERVER_ERROR].message;
   const code = error.code || ERROR_CODES.INTERNAL_SERVER_ERROR;
 
-  return res.status(statusCode).json({ status: 'error', message, code });
+  return res.status(statusCode).json({ status: 'error', error: code, message });
 };

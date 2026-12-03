@@ -62,13 +62,13 @@ components:
         status:
           type: string
           example: error
-        message:
-          type: string
-          example: Usuario no encontrado
-        code:
+        error:
           type: string
           description: Código del diccionario de errores de la API
           example: USER_NOT_FOUND
+        message:
+          type: string
+          example: Usuario no encontrado
 
     # ------------------------------------------------------------------
     # Tipos reutilizables
@@ -324,6 +324,52 @@ components:
         updatedAt:
           type: string
           format: date-time
+
+    DeliveryTracking:
+      type: object
+      properties:
+        deliveryId:
+          $ref: "#/components/schemas/ObjectId"
+        status:
+          type: string
+          enum: [assigned, in_transit, delivered, cancelled]
+          example: in_transit
+        priority:
+          type: string
+          enum: [low, normal, high]
+          example: normal
+        notes:
+          type: string
+          example: Entregar en recepción
+        assignedAt:
+          type: string
+          format: date-time
+          description: Momento en que se asignó la entrega
+        lastUpdate:
+          type: string
+          format: date-time
+          description: Última vez que cambió la entrega
+        order:
+          type: object
+          nullable: true
+          properties:
+            id:
+              $ref: "#/components/schemas/ObjectId"
+            deliveryAddress:
+              type: string
+              example: Av. Siempre Viva 742
+            hasProof:
+              type: boolean
+              description: Indica si el pedido ya tiene un comprobante cargado
+        driver:
+          type: object
+          nullable: true
+          properties:
+            id:
+              $ref: "#/components/schemas/ObjectId"
+            name:
+              type: string
+              example: Juan Pérez
 
     # ------------------------------------------------------------------
     # Bodies de request

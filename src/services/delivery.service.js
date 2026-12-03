@@ -25,6 +25,26 @@ const getDeliveryById = async (id) => {
     return delivery;
 };
 
+const getDeliveryTracking = async (id) => {
+    const delivery = await getDeliveryById(id);
+    const { order, driver } = delivery;
+
+    return {
+        deliveryId: delivery._id,
+        status: delivery.status,
+        priority: delivery.priority,
+        notes: delivery.notes,
+        assignedAt: delivery.createdAt,
+        lastUpdate: delivery.updatedAt,
+        order: order
+            ? { id: order._id, deliveryAddress: order.deliveryAddress, hasProof: Boolean(order.proof) }
+            : null,
+        driver: driver
+            ? { id: driver._id, name: `${driver.firstName} ${driver.lastName}` }
+            : null,
+    };
+};
+
 const createDelivery = async (data) => {
     const { order, driver, priority, notes } = data;
 
@@ -72,4 +92,4 @@ const deleteDelivery = async (id) => {
     return await deliveryRepository.remove(id);
 };
 
-export default { getAllDeliveries, getDeliveryById, createDelivery, updateDeliveryStatus, deleteDelivery };
+export default { getAllDeliveries, getDeliveryById, getDeliveryTracking, createDelivery, updateDeliveryStatus, deleteDelivery };

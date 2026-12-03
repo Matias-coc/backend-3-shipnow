@@ -5,146 +5,146 @@ components:
       value:
         status: error
         message: Error interno en el servidor
-        code: INTERNAL_SERVER_ERROR
+        error: INTERNAL_SERVER_ERROR
     ValidationError:
       summary: VALIDATION_ERROR
       value:
         status: error
         message: Faltan datos obligatorios
-        code: VALIDATION_ERROR
+        error: VALIDATION_ERROR
     InvalidIdMongoose:
       summary: INVALID_ID_MONGOOSE
       value:
         status: error
         message: ID inválido
-        code: INVALID_ID_MONGOOSE
+        error: INVALID_ID_MONGOOSE
     InvalidJsonBody:
       summary: INVALID_JSON_BODY
       value:
         status: error
         message: El cuerpo de la petición JSON no es válido
-        code: INVALID_JSON_BODY
+        error: INVALID_JSON_BODY
     InvalidData:
       summary: INVALID_DATA
       value:
         status: error
         message: Los datos enviados no son válidos
-        code: INVALID_DATA
+        error: INVALID_DATA
     DuplicateKeyError:
       summary: DUPLICATE_KEY_ERROR
       value:
         status: error
         message: Ya existe un registro con ese valor único (por ejemplo, el email)
-        code: DUPLICATE_KEY_ERROR
+        error: DUPLICATE_KEY_ERROR
     UserNotFound:
       summary: USER_NOT_FOUND
       value:
         status: error
         message: Usuario no encontrado
-        code: USER_NOT_FOUND
+        error: USER_NOT_FOUND
     StoreNotFound:
       summary: STORE_NOT_FOUND
       value:
         status: error
         message: Comercio no encontrado
-        code: STORE_NOT_FOUND
+        error: STORE_NOT_FOUND
     OrderNotFound:
       summary: ORDER_NOT_FOUND
       value:
         status: error
         message: Pedido no encontrado
-        code: ORDER_NOT_FOUND
+        error: ORDER_NOT_FOUND
     ProductNotFound:
       summary: PRODUCT_NOT_FOUND
       value:
         status: error
         message: Producto no encontrado
-        code: PRODUCT_NOT_FOUND
+        error: PRODUCT_NOT_FOUND
     DeliveryNotFound:
       summary: DELIVERY_NOT_FOUND
       value:
         status: error
         message: Entrega no encontrada
-        code: DELIVERY_NOT_FOUND
+        error: DELIVERY_NOT_FOUND
     InvalidOrderStatus:
       summary: INVALID_ORDER_STATUS
       value:
         status: error
         message: Estado de pedido inválido
-        code: INVALID_ORDER_STATUS
+        error: INVALID_ORDER_STATUS
     InvalidDeliveryStatus:
       summary: INVALID_DELIVERY_STATUS
       value:
         status: error
         message: Estado de entrega inválido
-        code: INVALID_DELIVERY_STATUS
+        error: INVALID_DELIVERY_STATUS
     InvalidMockAmount:
       summary: INVALID_MOCK_AMOUNT
       value:
         status: error
         message: La cantidad solicitada no es válida
-        code: INVALID_MOCK_AMOUNT
+        error: INVALID_MOCK_AMOUNT
     InvalidDriver:
       summary: INVALID_DRIVER
       value:
         status: error
         message: El usuario indicado no es un repartidor
-        code: INVALID_DRIVER
+        error: INVALID_DRIVER
     DriverNotAvailable:
       summary: DRIVER_NOT_AVAILABLE
       value:
         status: error
         message: El repartidor no está disponible para tomar una nueva entrega
-        code: DRIVER_NOT_AVAILABLE
+        error: DRIVER_NOT_AVAILABLE
     DeliveryAlreadyAssigned:
       summary: DELIVERY_ALREADY_ASSIGNED
       value:
         status: error
         message: El pedido ya tiene una entrega asignada
-        code: DELIVERY_ALREADY_ASSIGNED
+        error: DELIVERY_ALREADY_ASSIGNED
 
     FileRequired:
       summary: FILE_REQUIRED
       value:
         status: error
         message: El archivo es obligatorio
-        code: FILE_REQUIRED
+        error: FILE_REQUIRED
     InvalidFileType:
       summary: INVALID_FILE_TYPE
       value:
         status: error
         message: Tipo de archivo no permitido (solo PDF, JPEG, PNG o WEBP)
-        code: INVALID_FILE_TYPE
+        error: INVALID_FILE_TYPE
     FileTooLarge:
       summary: FILE_TOO_LARGE
       value:
         status: error
         message: El archivo supera el tamaño máximo permitido de 5 MB
-        code: FILE_TOO_LARGE
+        error: FILE_TOO_LARGE
     InvalidFileField:
       summary: INVALID_FILE_FIELD
       value:
         status: error
         message: El campo del archivo no es el esperado
-        code: INVALID_FILE_FIELD
+        error: INVALID_FILE_FIELD
     InvalidDocumentType:
       summary: INVALID_DOCUMENT_TYPE
       value:
         status: error
         message: Tipo de documento inválido
-        code: INVALID_DOCUMENT_TYPE
+        error: INVALID_DOCUMENT_TYPE
     InvalidPagination:
       summary: INVALID_PAGINATION
       value:
         status: error
         message: "Paginación inválida: page y limit deben ser enteros positivos (limit máximo 100)"
-        code: INVALID_PAGINATION
+        error: INVALID_PAGINATION
     UploadError:
       summary: UPLOAD_ERROR
       value:
         status: error
         message: Error al guardar el archivo
-        code: UPLOAD_ERROR
+        error: UPLOAD_ERROR
 
   responses:
     InternalServerError:

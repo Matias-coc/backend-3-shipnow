@@ -9,10 +9,10 @@ export const expectSuccess = (response, httpStatus) => {
   expect(response.body.message).to.be.a('string');
 };
 
-export const expectError = (response, httpStatus, code) => {
+export const expectError = (response, httpStatus, errorCode) => {
   expect(response.status, 'status HTTP').to.equal(httpStatus);
-  expect(response.body).to.have.all.keys('status', 'message', 'code');
+  expect(response.body).to.have.all.keys('status', 'error', 'message');
   expect(response.body.status).to.equal('error');
-  expect(response.body.code).to.equal(code);
-  expect(response.body.message).to.equal(ERROR_DICTIONARY[code].message);
+  expect(response.body.error).to.equal(errorCode);
+  expect(response.body.message).to.equal(ERROR_DICTIONARY[errorCode].message);
 };

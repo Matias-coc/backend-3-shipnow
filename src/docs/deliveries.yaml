@@ -207,6 +207,51 @@ paths:
                   $ref: "#/components/examples/DeliveryNotFound"
         "500":
           $ref: "#/components/responses/InternalServerError"
+  /api/deliveries/{did}/tracking:
+    get:
+      summary: Seguimiento de una entrega
+      description: Devuelve el estado actual de una entrega, cuándo se asignó y cuándo se actualizó por última vez, con los datos mínimos del pedido y del repartidor. No incluye datos de contacto ni documentos.
+      tags:
+        - Deliveries
+      parameters:
+        - name: did
+          in: path
+          description: ID de la entrega
+          required: true
+          schema:
+            $ref: "#/components/schemas/ObjectId"
+      responses:
+        "200":
+          description: Seguimiento de la entrega
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/SuccessResponse"
+                  - type: object
+                    properties:
+                      payload:
+                        $ref: "#/components/schemas/DeliveryTracking"
+        "400":
+          description: El ID no tiene un formato válido
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                idInvalido:
+                  $ref: "#/components/examples/InvalidIdMongoose"
+        "404":
+          description: No existe una entrega con ese ID
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                noEncontrada:
+                  $ref: "#/components/examples/DeliveryNotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
   /api/deliveries/{did}/status:
     put:
       summary: Actualizar estado de la entrega

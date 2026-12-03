@@ -93,14 +93,14 @@ describe('Swagger', () => {
 
       expect(examples).to.not.be.empty;
       examples.forEach(({ route, example }) => {
-        expect(ERROR_CODES, `código ${example.code} en ${route}`).to.have.property(example.code);
-        expect(example.message, `mensaje de ${example.code}`).to.equal(ERROR_DICTIONARY[example.code].message);
+        expect(ERROR_CODES, `código ${example.error} en ${route}`).to.have.property(example.error);
+        expect(example.message, `mensaje de ${example.error}`).to.equal(ERROR_DICTIONARY[example.error].message);
       });
     });
 
     it('cada error se documenta bajo el status HTTP que realmente le corresponde', () => {
       getDocumentedErrorExamples().forEach(({ route, httpStatus, example }) => {
-        expect(ERROR_DICTIONARY[example.code].statusCode, `${example.code} documentado en ${route}`).to.equal(httpStatus);
+        expect(ERROR_DICTIONARY[example.error].statusCode, `${example.error} documentado en ${route}`).to.equal(httpStatus);
       });
     });
 
@@ -113,7 +113,7 @@ describe('Swagger', () => {
     });
 
     it('todos los códigos del diccionario están documentados (salvo ROUTE_NOT_FOUND)', () => {
-      const documentedCodes = new Set(getDocumentedErrorExamples().map(({ example }) => example.code));
+      const documentedCodes = new Set(getDocumentedErrorExamples().map(({ example }) => example.error));
       const notDocumented = Object.keys(ERROR_DICTIONARY).filter((code) => code !== 'ROUTE_NOT_FOUND' && !documentedCodes.has(code));
 
       expect(notDocumented, 'códigos de error sin documentar').to.deep.equal([]);

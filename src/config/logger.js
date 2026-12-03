@@ -1,5 +1,5 @@
+import path from 'node:path';
 import winston from 'winston';
-import DailyRotateFile from 'winston-daily-rotate-file';
 import { config } from './env.config.js';
 
 const customLevels = {
@@ -21,20 +21,40 @@ const logFormat = winston.format.combine(
   }),
 );
 
+const fileOptions = {
+  maxsize: 5 * 1024 * 1024,
+  maxFiles: 5,
+  tailable: true,
+};
+
+export const buildTransports = ({ nodeEnv = config.nodeEnv, logDir = 'logs' } = {}) => {
+  if (nodeEnv === 'test') return [];
+
+  const transports = [
+    new winston.transports.File({
+      filename: path.join(logDir, 'error.log'),
+      level: 'error',
+      ...fileOptions,
+    }),
+    new winston.transports.File({
+      filename: path.join(logDir, 'combined.log'),
+      ...fileOptions,
+    }),
+  ];
+
+  if (nodeEnv === 'development') {
+    transports.unshift(new winston.transports.Console());
+  }
+
+  return transports;
+};
+
 const logger = winston.createLogger({
   levels: customLevels.levels,
   level: config.logLevel,
   format: logFormat,
   silent: config.nodeEnv === 'test',
-  transports: [
-    new winston.transports.Console(),
-    new DailyRotateFile({
-      filename: 'logs/errors-%DATE%.log',
-      datePattern: 'YYYY-MM-DD',
-      level: 'error',
-      maxFiles: '14d',
-    }),
-  ],
+  transports: buildTransports(),
 });
 
 export default logger;
